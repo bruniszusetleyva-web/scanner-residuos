@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escáner de Residuos</title>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+<style>
+body{font-family:Arial;max-width:700px;margin:auto;padding:15px}
+button{padding:10px;border-radius:10px;margin:5px}
+</style>
+</head>
+<body>
+
+<h2>♻️ Escáner de Residuos</h2>
+<p>Apunta la cámara al residuo para saber qué tipo es y cómo desecharlo correctamente.</p>
+
+<button onclick="init()">📷 Iniciar cámara</button>
+<div id="webcam"></div>
+<div id="result"></div>
+
+<script>
+const URL = "TU_LINK_DEL_MODELO/"; // pega aquí tu link de Teachable Machine
+let model, webcam;
+
+async function init(){
+  model = await tmImage.load(URL+"model.json", URL+"metadata.json");
+  webcam = new tmImage.Webcam(300,300,true);
+  await webcam.setup();
+  await webcam.play();
+  document.getElementById("webcam").appendChild(webcam.canvas);
+  window.requestAnimationFrame(loop);
+}
+
+async function loop(){
+  webcam.update();
+  const p = await model.predict(webcam.canvas);
+  p.sort((a,b)=>b.probability-a.probability);
+  show(p[0].className);
+  window.requestAnimationFrame(loop);
+}
+
+function show(t){
+  let r="";
+  if(t.includes("Plástico"))
+    r="♻️ Plástico reciclable. Vacía el envase, enjuágalo y deposítalo en el contenedor de plásticos. Si trae tapa o etiqueta, sepáralas si es posible.";
+  else if(t.includes("Cartón") || t.includes("Papel"))
+    r="📦 Cartón o papel reciclable. Aplana las cajas y mantenlas secas. Retira cinta o plástico si viene mezclado.";
+  else if(t.includes("Metal"))
+    r="🥫 Metal reciclable. Enjuaga el envase y deposítalo en el contenedor de metal. Retira otros materiales si los tiene.";
+  else if(t.includes("Vidrio"))
+    r="🍾 Vidrio reciclable. Retira la tapa y deposítalo en el contenedor de vidrio. Manejar con cuidado si está roto.";
+  else if(t.includes("Orgánico"))
+    r="🍎 Residuo orgánico. Deposítalo en el contenedor orgánico. No mezclar con plástico, metal o vidrio.";
+  else
+    r="No se pudo identificar con claridad. Revisa el material y sepáralo según corresponda.";
+
+  document.getElementById("result").innerHTML = "<h3>"+r+"</h3>";
+}
+</script>
+
+</body>
+</html>
