@@ -12,15 +12,15 @@ button{padding:10px;border-radius:10px;margin:5px}
 </head>
 <body>
 
-<h2>♻️ Escáner de Residuos</h2>
+<h2> Escáner de Residuos</h2>
 <p>Apunta la cámara al residuo para saber qué tipo es y cómo desecharlo correctamente.</p>
 
-<button onclick="init()">📷 Iniciar cámara</button>
+<button onclick="init()"> Iniciar cámara</button>
 <div id="webcam"></div>
 <div id="result"></div>
 
 <script>
-const URL = "TU_LINK_DEL_MODELO/"; // pega aquí tu link de Teachable Machine
+const URL = "https://teachablemachine.withgoogle.com/models/";
 let model, webcam;
 
 async function init(){
@@ -43,15 +43,15 @@ async function loop(){
 function show(t){
   let r="";
   if(t.includes("Plástico"))
-    r="♻️ Plástico reciclable. Vacía el envase, enjuágalo y deposítalo en el contenedor de plásticos. Si trae tapa o etiqueta, sepáralas si es posible.";
+    r=" Plástico reciclable. Vacía el envase, enjuágalo y deposítalo en el contenedor de plásticos. Si trae tapa o etiqueta, sepáralas si es posible.";
   else if(t.includes("Cartón") || t.includes("Papel"))
-    r="📦 Cartón o papel reciclable. Aplana las cajas y mantenlas secas. Retira cinta o plástico si viene mezclado.";
+    r=" Cartón o papel reciclable. Aplana las cajas y mantenlas secas. Retira cinta o plástico si viene mezclado.";
   else if(t.includes("Metal"))
-    r="🥫 Metal reciclable. Enjuaga el envase y deposítalo en el contenedor de metal. Retira otros materiales si los tiene.";
+    r=" Metal reciclable. Enjuaga el envase y deposítalo en el contenedor de metal. Retira otros materiales si los tiene.";
   else if(t.includes("Vidrio"))
-    r="🍾 Vidrio reciclable. Retira la tapa y deposítalo en el contenedor de vidrio. Manejar con cuidado si está roto.";
+    r=" Vidrio reciclable. Retira la tapa y deposítalo en el contenedor de vidrio. Manejar con cuidado si está roto.";
   else if(t.includes("Orgánico"))
-    r="🍎 Residuo orgánico. Deposítalo en el contenedor orgánico. No mezclar con plástico, metal o vidrio.";
+    r="Residuo orgánico. Deposítalo en el contenedor orgánico. No mezclar con plástico, metal o vidrio.";
   else
     r="No se pudo identificar con claridad. Revisa el material y sepáralo según corresponda.";
 
